@@ -19,7 +19,7 @@ app.post('/invocations', async (c) => {
     return c.json({ error: 'Invalid request body' }, 400);
   }
 
-  const { prompt } = body;
+  const { prompt } = body as { prompt?: string };
 
   if (!prompt || typeof prompt !== 'string') {
     return c.json({ error: 'prompt is required and must be a string' }, 400);
